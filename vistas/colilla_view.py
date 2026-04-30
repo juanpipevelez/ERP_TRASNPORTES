@@ -37,7 +37,7 @@ class ColillaView:
         self.lista = tk.Listbox(frame, width=50)
         self.lista.grid(row=1, column=0, columnspan=2, pady=5)
 
-        # ✅ BOTONES CON ESTILO
+        #BOTONES CON ESTILO
         ttk.Button(frame, text="Generar Colilla",
                    style="Primary.TButton",
                    command=self.generar_colilla)\

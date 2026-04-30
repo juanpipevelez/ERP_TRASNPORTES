@@ -21,7 +21,7 @@ class MenuView:
 
         root.configure(bg=self.bg)
 
-        # 🎨 ESTILO
+        #  ESTILO
         style = ttk.Style()
         style.theme_use("clam")
 
@@ -47,16 +47,16 @@ class MenuView:
                         foreground="white",
                         borderwidth=0)
 
-        # 📦 CONTENEDOR PRINCIPAL
+        #  CONTENEDOR PRINCIPAL
         container = tk.Frame(root, bg=self.bg)
         container.pack(expand=True)
 
-        # 🏷️ TÍTULO
+        #  TÍTULO
         ttk.Label(container,
                   text="ERP TRANSPORTES",
                   style="Title.TLabel").pack(pady=30)
 
-        # 📦 FRAME DE BOTONES (SIMULA TARJETA)
+        # FRAME DE BOTONES 
         card = tk.Frame(container,
                         bg=self.white,
                         bd=0,
@@ -64,7 +64,7 @@ class MenuView:
                         highlightbackground="#e0e0e0")
         card.pack(padx=20, pady=10, fill="both")
 
-        # 🔘 BOTONES
+        # BOTONES
         self.crear_boton(card, "👨‍💼 Empleados", self.abrir_empleados)
         self.crear_boton(card, "🚚 Vehículos", self.abrir_vehiculos)
         self.crear_boton(card, "📊 Dashboard", self.abrir_dashboard)
@@ -76,7 +76,7 @@ class MenuView:
                    width=25,
                    command=root.quit).pack(pady=20)
 
-    # 🔧 BOTÓN BONITO
+    # BOTÓN 
     def crear_boton(self, parent, texto, comando):
         btn = ttk.Button(parent,
                          text=texto,
@@ -84,7 +84,7 @@ class MenuView:
                          command=comando)
         btn.pack(pady=10, padx=20, fill="x")
 
-    # 🔗 FUNCIONES
+    # FUNCIONES
     def abrir_empleados(self):
         ventana = tk.Toplevel(self.root)
         EmpleadosView(ventana)
