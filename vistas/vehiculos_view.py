@@ -1,6 +1,6 @@
 import tkinter as tk
 from tkinter import messagebox
-from dao.vehiculo_dao import vehiculo_dao
+from dao.contexto import vehiculo_dao, notificar_cambios
 
 class VehiculosView:
     def __init__(self, root):
@@ -35,13 +35,18 @@ class VehiculosView:
 
     def guardar(self):
         vehiculo_dao.insertar(
-            self.placa.get(),
-            self.marca.get(),
-            self.modelo.get(),
-            self.estado.get()
-        )
+        self.placa.get(),
+        self.marca.get(),
+        self.modelo.get(),
+        self.estado.get()
+    )
+
         messagebox.showinfo("OK", "Vehículo guardado")
+
         self.listar()
+
+    # integración
+    notificar_cambios()
 
     def listar(self):
         self.lista.delete(0, tk.END)

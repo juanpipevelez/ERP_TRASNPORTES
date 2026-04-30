@@ -1,5 +1,5 @@
 import tkinter as tk
-from dao.contexto import empleado_dao, vehiculo_dao
+from dao.contexto import empleado_dao, vehiculo_dao, registrar_observador
 
 class DashboardView:
     def __init__(self, root):
@@ -19,7 +19,7 @@ class DashboardView:
         self.text_vehiculos.grid(row=1, column=1, padx=10)
 
         tk.Button(root, text="Actualizar Dashboard", command=self.cargar_datos).pack(pady=5)
-
+        registrar_observador(self)
         self.cargar_datos()
 
     def cargar_datos(self):

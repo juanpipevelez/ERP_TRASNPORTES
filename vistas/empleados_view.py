@@ -1,6 +1,6 @@
 import tkinter as tk
 from tkinter import messagebox
-from dao.empleado_dao import empleado_dao
+from dao.contexto import empleado_dao, notificar_cambios
 
 class EmpleadosView:
     def __init__(self, root):
@@ -36,6 +36,7 @@ class EmpleadosView:
 
         self.listar()
 
+    # Metodos
     def guardar(self):
         empleado_dao.insertar(
             self.doc.get(),
@@ -43,10 +44,19 @@ class EmpleadosView:
             self.car.get(),
             float(self.sal.get())
         )
+
         messagebox.showinfo("OK", "Empleado guardado")
+
         self.listar()
+
+        # integración
+        notificar_cambios()
 
     def listar(self):
         self.lista.delete(0, tk.END)
+
         for e in empleado_dao.consultar():
-            self.lista.insert(tk.END, f"{e.documento} | {e.nombre} | {e.cargo} | ${e.salario:,.2f}")
+            self.lista.insert(
+                tk.END,
+                f"{e.documento} | {e.nombre} | {e.cargo} | ${float(e.salario):,.2f}"
+            )
